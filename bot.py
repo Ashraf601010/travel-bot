@@ -155,7 +155,9 @@ async def button_click(update: Update, context: ContextTypes.DEFAULT_TYPE):
 # =========================
 # RUN BOT
 # =========================
-app = ApplicationBuilder().token("8790688111:AAFG8rTf2qMSzFWB_SKa5CbiafgGyHX1wEk").build()
+import os
+
+app = ApplicationBuilder().token(os.getenv("8790688111:AAFG8rTf2qMSzFWB_SKa5CbiafgGyHX1wEk")).build()
 
 app.add_handler(CommandHandler("start", start))
 app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
